@@ -1,0 +1,27 @@
+{
+  "name": "تسكاتي — متابعة المهام اليومية",
+  "short_name": "تسكاتي",
+  "description": "سجّل مهامك اليومية وتابع السلاسل والمستويات والإنجازات مع تقرير مفصّل عن التزامك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f4ee",
+  "theme_color": "#f7f4ee",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

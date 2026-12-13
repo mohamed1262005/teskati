@@ -101,6 +101,10 @@ p{margin:0}
 }
 /* surfaces */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.reminderCard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--gold-bg);border-color:color-mix(in srgb,var(--gold) 40%,var(--line))}
+.reminderCard .rcopy{min-width:0;flex:1 1 190px}
+.reminderCard h2{font-size:.95rem}
+.reminderCard p{margin:3px 0 0;font-size:.8rem;line-height:1.5}
 .card.plain{box-shadow:none}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .card-head h2{font-size:1rem}
@@ -346,6 +350,14 @@ canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
         <button class="btn small" id="clearDemo" type="button" data-i18n="clearDemo"></button>
       </div>
 
+      <div class="card reminderCard">
+        <div class="rcopy">
+          <h2 data-i18n="calTitle"></h2>
+          <p class="muted" data-i18n="calD"></p>
+        </div>
+        <button class="btn small" id="icsBtnToday" type="button" data-i18n="calBtn"></button>
+      </div>
+
       <form class="card addform" id="addForm" autocomplete="off">
         <h2 data-i18n="addTitle"></h2>
         <div class="addrow">
@@ -474,7 +486,7 @@ range:n=>`آخر ${n} يومًا`,
 sRate:"نسبة الإنجاز",sPerfect:"أيام مكتملة",sStreak:"أطول سلسلة",sChecks:"مرات الإنجاز",sLevel:"المستوى",
 less:"أقل",more:"أكثر",days:n=>`${n} يوم`,
 remindSection:"التذكير",remindOn:"تذكير نهاية اليوم",remindOnD:"يظهر تنبيه داخل الصفحة عند وقت التذكير إذا كانت مفتوحة.",remindTime:"وقت التذكير",
-calTitle:"تذكير على التقويم",calD:"الطريقة الأكثر ضمانًا للتنبيه حتى لو كان التطبيق مغلقًا: ملف تقويم يتكرر يوميًا.",calBtn:"تنزيل التذكير",
+calTitle:"تذكير على التقويم",calD:"نزّل الملف وافتحه مرة واحدة ليضيف تذكيرًا يوميًا إلى تطبيق التقويم على جهازك. بعد الإضافة، التنبيه نفسه بييجي من تطبيق التقويم حسب إعداداته، وبيشتغل والتطبيق مقفول.",calBtn:"تنزيل ملف التذكير",
 notifTitle:"إشعارات المتصفح",notifD:"قد لا تكون متاحة داخل هذه الصفحة.",notifBtn:"تفعيل",notifOk:"مفعّلة.",notifNo:"المتصفح يمنع الإشعارات هنا. استخدم تذكير التقويم.",notifUnsupported:"غير مدعومة في هذا المتصفح.",
 installTitle:"تثبيت على الشاشة الرئيسية",installD:"أضف تسكاتي كتطبيق على جهازك.",installBtn:"تثبيت",
 dataSection:"البيانات",backupTitle:"نسخة احتياطية",backupD:"نزّل بياناتك في ملف، أو استرجع نسخة سابقة.",export:"تصدير",import:"استيراد",
@@ -494,7 +506,7 @@ fbVeryLow:p=>`${p}% حتى الآن. جرّب تقليل المهام إلى و�
 fbUp:d=>`أعلى من الفترة السابقة بـ ${d}%. التقدم واضح.`,fbDown:d=>`أقل من الفترة السابقة بـ ${d}%. لا مشكلة، عُد إلى الروتين من اليوم.`,
 fbBest:n=>`أقوى مهمة لديك: «${n}».`,fbWeak:n=>`أكثر مهمة تحتاج انتباهًا: «${n}». اربطها بموعد ثابت في يومك.`,
 fbDay:n=>`أفضل يوم في أسبوعك هو ${n}.`,fbPerfect:n=>`أنجزت ${n} يومًا مكتملًا. كل واحد منها يُحتسب.`,
-exported:"تم تجهيز الملف.",imported:"تم استرجاع البيانات.",badFile:"هذا الملف ليس نسخة صالحة.",calSaved:"تم تجهيز ملف التقويم.",saveFail:"تعذّر حفظ الملف.",
+exported:"تم تجهيز الملف.",imported:"تم استرجاع البيانات.",badFile:"هذا الملف ليس نسخة صالحة.",calSaved:"تم تنزيل الملف. افتحه لتضيف التذكير إلى تقويمك.",saveFail:"تعذّر حفظ الملف.",
 calSummary:"مراجعة مهام تسكاتي",calDesc:"افتح تسكاتي وسجّل ما أنجزته اليوم وأضف مهام الغد.",
 bd:{first:["أول خطوة","تسجيل أول مهمة"],perfect:["يوم مكتمل","إنجاز كل مهام يوم"],s3:["٣ أيام","سلسلة ٣ أيام"],s7:["أسبوع كامل","سلسلة ٧ أيام"],s30:["شهر كامل","سلسلة ٣٠ يومًا"],c50:["٥٠ إنجازًا","إنجاز ٥٠ مهمة"],c100:["١٠٠ إنجاز","إنجاز ١٠٠ مهمة"],h5:["منظّم","إضافة ٥ مهام"],pw:["أسبوع مثالي","٧ أيام مكتملة متتابعة"]}
 },
@@ -511,7 +523,7 @@ range:n=>`Last ${n} days`,
 sRate:"Completion",sPerfect:"Perfect days",sStreak:"Longest streak",sChecks:"Check-ins",sLevel:"Level",
 less:"Less",more:"More",days:n=>`${n} days`,
 remindSection:"Reminders",remindOn:"End-of-day reminder",remindOnD:"Shows an in-page alert at the reminder time while the page is open.",remindTime:"Reminder time",
-calTitle:"Calendar reminder",calD:"The most reliable way to be notified even when the app is closed: a daily repeating calendar file.",calBtn:"Download reminder",
+calTitle:"Calendar reminder",calD:"Download the file and open it once to add a daily reminder to your phone calendar. After that, the alert comes from your calendar app according to its settings, and it works with this app closed.",calBtn:"Download reminder file",calSaved:"File downloaded. Open it to add the reminder to your calendar.",
 notifTitle:"Browser notifications",notifD:"May not be available inside this page.",notifBtn:"Enable",notifOk:"Enabled.",notifNo:"The browser blocks notifications here. Use the calendar reminder.",notifUnsupported:"Not supported in this browser.",
 installTitle:"Install on your home screen",installD:"Add Teskati as an app on your device.",installBtn:"Install",
 dataSection:"Your data",backupTitle:"Backup",backupD:"Download your data as a file, or restore an older copy.",export:"Export",import:"Import",
@@ -531,7 +543,7 @@ fbVeryLow:p=>`${p}% so far. Try cutting down to one or two easy checks and build
 fbUp:d=>`${d}% better than the previous period. The progress is visible.`,fbDown:d=>`${d}% lower than the previous period. No problem, get back on track today.`,
 fbBest:n=>`Your strongest check: "${n}".`,fbWeak:n=>`The check that needs the most attention: "${n}". Tie it to a fixed time in your day.`,
 fbDay:n=>`Your best day of the week is ${n}.`,fbPerfect:n=>`You had ${n} perfect days. Each one counts.`,
-exported:"File ready.",imported:"Data restored.",badFile:"That file is not a valid backup.",calSaved:"Calendar file ready.",saveFail:"Could not save the file.",
+exported:"File ready.",imported:"Data restored.",badFile:"That file is not a valid backup.",calSaved:"File downloaded. Open it to add the reminder to your calendar.",saveFail:"Could not save the file.",
 calSummary:"Review your Teskati checks",calDesc:"Open Teskati, log what you did today and add tomorrow's checks.",
 bd:{first:["First step","Logged your first check"],perfect:["Perfect day","Finished every check in a day"],s3:["3 days","3-day streak"],s7:["Full week","7-day streak"],s30:["Full month","30-day streak"],c50:["50 check-ins","50 checks done"],c100:["100 check-ins","100 checks done"],h5:["Organized","5 checks added"],pw:["Perfect week","7 perfect days in a row"]}
 }};
@@ -835,13 +847,15 @@ function syncThemeColor(){const bg=getComputedStyle(document.documentElement).ge
 /* settings */
 $("#remindSwitch").addEventListener("click",()=>{S.settings.remindOn=!S.settings.remindOn;save();renderSettings();});
 $("#remindTime").addEventListener("change",e=>{if(e.target.value){S.settings.remind=e.target.value;S.settings.lastRemind="";save();}});
-$("#icsBtn").addEventListener("click",()=>{
+function saveIcs(){
   const [hh,mm]=S.settings.remind.split(":");const n=new Date();
   const loc0=n.getFullYear()+String(n.getMonth()+1).padStart(2,"0")+String(n.getDate()).padStart(2,"0")+"T"+hh+mm+"00";
   const stamp=n.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
-  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Teskati//AR","BEGIN:VEVENT","UID:daily-checks-reminder@teskati","DTSTAMP:"+stamp,"DTSTART:"+loc0,"DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+t("calSummary"),"DESCRIPTION:"+t("calDesc"),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+t("calSummary"),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"];
-  if(downloadFile("teskati-reminder.ics",lines.join("\r\n"),"text/calendar"))toast(t("calSaved"));
-});
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Teskati//AR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+t("appName"),"BEGIN:VEVENT","UID:daily-checks-reminder@teskati","DTSTAMP:"+stamp,"DTSTART:"+loc0,"DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+t("calSummary"),"DESCRIPTION:"+t("calDesc"),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+t("calSummary"),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"];
+  if(downloadFile("teskati-reminder.ics",lines.join("\r\n")+"\r\n","text/calendar"))toast(t("calSaved"));
+}
+$("#icsBtn").addEventListener("click",saveIcs);
+$("#icsBtnToday").addEventListener("click",saveIcs);
 $("#notifBtn").addEventListener("click",async()=>{
   const el=$("#notifStatus");
   if(!("Notification" in window)){el.textContent=t("notifUnsupported");return;}
